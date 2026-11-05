@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=../../.env src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke:embed": "tsx --env-file=../../.env scripts/embed-smoke.ts"
   },
   "dependencies": {
     "@repo/core": "workspace:*",
@@ -16,6 +17,7 @@
     "drizzle-orm": "^0.36.4",
     "ioredis": "^5.4.1",
     "simple-git": "3.36.0",
+    "voyageai": "^0.4.0",
     "web-tree-sitter": "0.25.10"
   },
   "devDependencies": {

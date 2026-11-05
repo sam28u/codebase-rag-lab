@@ -11,6 +11,7 @@ import { parseFile } from "./parseFile.js";
 import { persistSymbols } from "./persistSymbols.js";
 import { chunkSymbols } from "./chunkSymbols.js";
 import { persistChunks } from "./persistChunks.js";
+import { embedChunks } from "./embedChunks.js";
 
 type IndexJob = { repoId: string };
 
@@ -58,6 +59,7 @@ const processor = async (job: Job<IndexJob>) => {
   let totalSymbols = 0;
   let totalChunks = 0;
   let parseErrors = 0;
+  const allPersistedChunks: Array<{ id: string; contextualText: string }> = [];
 
   for (let i = 0; i < filesToProcess.length; i++) {
     const file = filesToProcess[i]!;
@@ -68,8 +70,14 @@ const processor = async (job: Job<IndexJob>) => {
       totalSymbols += extracted.length;
 
       const chunks = chunkSymbols(file.path, file.content, extracted);
-      await persistChunks(repoId, fileId, chunks, persistedSymbols);
+      const persistedChunks = await persistChunks(
+        repoId,
+        fileId,
+        chunks,
+        persistedSymbols,
+      );
       totalChunks += chunks.length;
+      allPersistedChunks.push(...persistedChunks);
     } catch (e) {
       parseErrors++;
       console.error(
@@ -80,6 +88,7 @@ const processor = async (job: Job<IndexJob>) => {
       60 + Math.floor(((i + 1) / filesToProcess.length) * 20),
     );
   }
+
   trace.endStage({
     parsed: filesToProcess.length,
     symbols: totalSymbols,
@@ -88,10 +97,15 @@ const processor = async (job: Job<IndexJob>) => {
   });
   await job.updateProgress(80);
 
+  trace.startStage("embed");
+  const embeddedCount = await embedChunks(allPersistedChunks);
+  trace.endStage({ embedded: embeddedCount });
+  await job.updateProgress(95);
+
   console.log(
     `[worker] ${repo.owner}/${repo.name}: ${result.files.length} files | ` +
       `new=${stats.new} changed=${stats.changed} unchanged=${stats.unchanged} deleted=${stats.deleted} | ` +
-      `parsed=${filesToProcess.length} symbols=${totalSymbols} chunks=${totalChunks}` +
+      `parsed=${filesToProcess.length} symbols=${totalSymbols} chunks=${totalChunks} embedded=${embeddedCount}` +
       (parseErrors > 0 ? ` errors=${parseErrors}` : "") +
       (result.hitFileCap ? " [HIT 5000-FILE CAP]" : ""),
   );
@@ -103,7 +117,7 @@ const processor = async (job: Job<IndexJob>) => {
     .set({ status: "ready", indexedAt: new Date() })
     .where(eq(repos.id, repoId));
   await trace.flush();
-    return {
+  return {
     repoId,
     new: stats.new,
     changed: stats.changed,
@@ -111,6 +125,7 @@ const processor = async (job: Job<IndexJob>) => {
     deleted: stats.deleted,
     symbolCount: totalSymbols,
     chunkCount: totalChunks,
+    embeddedCount,
     parseErrors,
   };
 };
