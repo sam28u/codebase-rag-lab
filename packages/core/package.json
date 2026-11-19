@@ -12,7 +12,9 @@
   "dependencies": {
     "@repo/db": "workspace:*",
     "dotenv": "^16.4.5",
-    "ioredis": "^5.4.1"
+    "drizzle-orm": "0.36.4",
+    "ioredis": "^5.4.1",
+    "voyageai": "^0.6.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "tsx watch --env-file=../../.env src/index.ts",
     "typecheck": "tsc --noEmit",
-    "smoke:embed": "tsx --env-file=../../.env scripts/embed-smoke.ts"
+    "smoke:embed": "tsx --env-file=../../.env scripts/embed-smoke.ts",
+    "smoke:embed-query": "tsx --env-file=../../.env scripts/embed-query-smoke.ts",
+    "smoke:vector-search": "tsx --env-file=../../.env scripts/vector-search-smoke.ts",
+    "smoke:lexical-search": "tsx --env-file=../../.env scripts/lexical-search-smoke.ts"
   },
   "dependencies": {
     "@repo/core": "workspace:*",
@@ -14,7 +17,7 @@
     "@repomix/tree-sitter-wasms": "^0.1.17",
     "bullmq": "^5.81.5",
     "dotenv": "^16.4.5",
-    "drizzle-orm": "^0.36.4",
+    "drizzle-orm": "0.36.4",
     "ioredis": "^5.4.1",
     "simple-git": "3.36.0",
     "voyageai": "^0.4.0",

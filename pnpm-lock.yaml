@@ -231,7 +231,7 @@ importers:
         specifier: ^16.4.5
         version: 16.6.1
       drizzle-orm:
-        specifier: ^0.36.4
+        specifier: 0.36.4
         version: 0.36.4(@types/react@19.3.0)(postgres@3.4.9)(react@19.3.1)
       ioredis:
         specifier: ^5.4.1
@@ -261,9 +261,15 @@ importers:
       dotenv:
         specifier: ^16.4.5
         version: 16.6.1
+      drizzle-orm:
+        specifier: 0.36.4
+        version: 0.36.4(@types/react@19.3.0)(postgres@3.4.9)(react@19.3.1)
       ioredis:
         specifier: ^5.4.1
         version: 5.11.1
+      voyageai:
+        specifier: ^0.6.0
+        version: 0.6.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.5
@@ -281,7 +287,7 @@ importers:
         specifier: 0.28.1
         version: 0.28.1
       drizzle-orm:
-        specifier: ^0.36.0
+        specifier: 0.36.4
         version: 0.36.4(@types/react@19.3.0)(postgres@3.4.9)(react@19.3.1)
       postgres:
         specifier: ^3.4.5
@@ -1396,6 +1402,21 @@ packages:
       onnxruntime-node:
         optional: true
 
+  voyageai@0.6.0:
+    resolution: {integrity: sha512-a0xS5j8FpkQFjab6i1STB5VoNKE9fO0n6uRWvnvk/xNz3bEJyfmiYWcfqE0yUi4gKfJQnBiYr/iG/cmo191Fcw==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      '@huggingface/transformers': ^3.8.0
+      node-llama-cpp: ^3.22.3
+      onnxruntime-node: '>=1.17.0'
+    peerDependenciesMeta:
+      '@huggingface/transformers':
+        optional: true
+      node-llama-cpp:
+        optional: true
+      onnxruntime-node:
+        optional: true
+
   web-tree-sitter@0.25.10:
     resolution: {integrity: sha512-Y09sF44/13XvgVKgO2cNDw5rGk6s26MgoZPXLESvMXeefBf7i6/73eFurre0IsTW6E14Y0ArIzhUMmjoc7xyzA==}
     peerDependencies:
@@ -2194,6 +2215,12 @@ snapshots:
   uuid@9.0.1: {}
 
   voyageai@0.4.0:
+    dependencies:
+      node-fetch: 2.7.0
+    transitivePeerDependencies:
+      - encoding
+
+  voyageai@0.6.0:
     dependencies:
       node-fetch: 2.7.0
     transitivePeerDependencies:
