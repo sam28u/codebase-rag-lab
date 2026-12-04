@@ -13,6 +13,51 @@ export interface LexicalSearchHit {
   rank: number;
 }
 
+const STOPWORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "by",
+  "for",
+  "from",
+  "has",
+  "have",
+  "how",
+  "i",
+  "in",
+  "is",
+  "it",
+  "its",
+  "of",
+  "on",
+  "or",
+  "that",
+  "the",
+  "this",
+  "to",
+  "was",
+  "were",
+  "what",
+  "when",
+  "where",
+  "which",
+  "who",
+  "why",
+  "will",
+  "with",
+]);
+
+function stripStopwords(query: string): string {
+  return query
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && !STOPWORDS.has(w.toLowerCase()))
+    .join(" ");
+}
+
 /** Split camelCase and PascalCase into space-separated words.
  *  MUST match the regexes used at index time (in the UPDATE SQL). */
 function splitCamelCase(text: string): string {
@@ -24,17 +69,24 @@ function splitCamelCase(text: string): string {
 export async function lexicalSearch(
   repoId: string,
   query: string,
-  k: number = 10
+  k: number = 10,
 ): Promise<LexicalSearchHit[]> {
   if (!query || query.trim().length === 0) {
     throw new Error("Query is empty");
   }
 
   // Query-side camelCase split MUST match the SQL-side split in the tsv column.
-  const processedQuery = splitCamelCase(query);
+ const processedQuery = splitCamelCase(stripStopwords(query));
+if (processedQuery.trim().length === 0) return [];
 
-  const rankExpr = sql<number>`ts_rank_cd(${codeChunks.tsv}, plainto_tsquery('english', ${processedQuery}), 32)`;
-  const matchExpr = sql`${codeChunks.tsv} @@ plainto_tsquery('english', ${processedQuery})`;
+// Join terms with OR for wider recall — ts_rank_cd still ranks by proximity
+const orQuery = processedQuery
+  .split(/\s+/)
+  .filter((w) => w.length > 0)
+  .join(" | ");
+
+const rankExpr = sql<number>`ts_rank_cd(${codeChunks.tsv}, plainto_tsquery('english', ${processedQuery}), 32)`;
+const matchExpr = sql`${codeChunks.tsv} @@ plainto_tsquery('english', ${processedQuery})`;
 
   const rows = await db
     .select({

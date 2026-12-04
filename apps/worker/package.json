@@ -9,7 +9,8 @@
     "smoke:embed": "tsx --env-file=../../.env scripts/embed-smoke.ts",
     "smoke:embed-query": "tsx --env-file=../../.env scripts/embed-query-smoke.ts",
     "smoke:vector-search": "tsx --env-file=../../.env scripts/vector-search-smoke.ts",
-    "smoke:lexical-search": "tsx --env-file=../../.env scripts/lexical-search-smoke.ts"
+    "smoke:lexical-search": "tsx --env-file=../../.env scripts/lexical-search-smoke.ts",
+    "smoke:fusion": "tsx --env-file=../../.env scripts/fusion-smoke.ts"
   },
   "dependencies": {
     "@repo/core": "workspace:*",
