@@ -56,10 +56,13 @@ async function main() {
     ["MRR", baseline.summary.mrr.toFixed(3), current.summary.mrr.toFixed(3), delta(baseline.summary.mrr, current.summary.mrr)],
   ];
 
-  console.log("Metric      Baseline    Current     Δ");
+    console.log("Metric      Baseline    Current     Δ");
   console.log("─".repeat(50));
-  for (const [name, b, c, d] of rows) {
-    console.log(`${name.padEnd(12)}${b.padEnd(12)}${c.padEnd(12)}${d}`);
+  for (const row of rows) {
+    const [name, b, c, d] = row;
+    console.log(
+      `${(name ?? "").padEnd(12)}${(b ?? "").padEnd(12)}${(c ?? "").padEnd(12)}${d ?? ""}`
+    );
   }
   console.log("");
 
