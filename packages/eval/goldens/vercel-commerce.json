@@ -170,11 +170,12 @@
             "id": "q015",
             "repo": "vercel/commerce",
             "category": "semantic",
-            "question": "where does the app handle navigation menus",
+            "question": "where does the app render the navigation menu",
             "answerable": true,
             "groundTruth": {
-                "mode": "file",
-                "filePath": "app/layout.tsx"
+                "mode": "symbol",
+                "filePath": "components/layout/navbar/index.tsx",
+                "symbolName": "Navbar"
             }
         },
         {
@@ -385,12 +386,12 @@
             "id": "q033",
             "repo": "vercel/commerce",
             "category": "architectural",
-            "question": "how are products fetched and rendered on the homepage",
+            "question": "how are products displayed on the homepage",
             "answerable": true,
             "groundTruth": {
                 "mode": "symbol",
-                "filePath": "app/page.tsx",
-                "symbolName": "HomePage"
+                "filePath": "components/grid/three-items.tsx",
+                "symbolName": "ThreeItemGrid"
             }
         },
         {

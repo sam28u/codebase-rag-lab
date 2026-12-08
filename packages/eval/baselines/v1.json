@@ -1,0 +1,1890 @@
+{
+  "goldenVersion": "v1",
+  "repo": "vercel/commerce",
+  "summary": {
+    "totalQuestions": 50,
+    "answerable": 40,
+    "unanswerable": 10,
+    "recallAt5": 1,
+    "recallAt10": 1,
+    "mrr": 0.9458333333333334,
+    "abstentionRate": 0,
+    "p50LatencyMs": 48,
+    "p95LatencyMs": 52,
+    "byCategory": {
+      "semantic": {
+        "n": 15,
+        "recallAt10": 1,
+        "mrr": 0.9555555555555556
+      },
+      "symbolic": {
+        "n": 15,
+        "recallAt10": 1,
+        "mrr": 1
+      },
+      "architectural": {
+        "n": 10,
+        "recallAt10": 1,
+        "mrr": 0.85
+      }
+    },
+    "cacheStats": {
+      "hits": 48,
+      "misses": 2
+    },
+    "runStartedAt": "2026-12-08T14:51:03.206Z",
+    "runDurationMs": 46619
+  },
+  "results": [
+    {
+      "id": "q001",
+      "category": "semantic",
+      "question": "how is the cart state managed",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 27,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CartModal",
+          "startLine": 24,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q002",
+      "category": "semantic",
+      "question": "how are products fetched from shopify",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 49,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProducts",
+          "startLine": 480,
+          "vectorRank": 1,
+          "lexicalRank": 3
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProduct",
+          "startLine": 443,
+          "vectorRank": 4,
+          "lexicalRank": 1
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollectionProducts",
+          "startLine": 311,
+          "vectorRank": 2,
+          "lexicalRank": 4
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q003",
+      "category": "semantic",
+      "question": "how does the search page work",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 8,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/search/page.tsx",
+          "symbolName": "SearchPage",
+          "startLine": 11,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/navbar/search.tsx",
+          "symbolName": "Search",
+          "startLine": 7,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/search/layout.tsx",
+          "symbolName": "SearchLayout",
+          "startLine": 8,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q004",
+      "category": "semantic",
+      "question": "how is the global layout structured",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 2,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 0.3333333333333333,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/[page]/layout.tsx",
+          "symbolName": "Layout",
+          "startLine": 3,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/search/layout.tsx",
+          "symbolName": "SearchLayout",
+          "startLine": 8,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/layout.tsx",
+          "symbolName": "RootLayout",
+          "startLine": 25,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q005",
+      "category": "semantic",
+      "question": "how is the cart modal displayed",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CartModal",
+          "startLine": 24,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CloseCart",
+          "startLine": 231,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/open-cart.tsx",
+          "symbolName": "OpenCart",
+          "startLine": 4,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q006",
+      "category": "semantic",
+      "question": "how are products displayed in a grid",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/layout/product-grid-items.tsx",
+          "symbolName": "ProductGridItems",
+          "startLine": 6,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGridItem",
+          "startLine": 6,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGrid",
+          "startLine": 50,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q007",
+      "category": "semantic",
+      "question": "how does a product detail page work",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/product/[handle]/page.tsx",
+          "symbolName": "ProductPage",
+          "startLine": 50,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/product/product-description.tsx",
+          "symbolName": "ProductDescription",
+          "startLine": 7,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/product-grid-items.tsx",
+          "symbolName": "ProductGridItems",
+          "startLine": 6,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q008",
+      "category": "semantic",
+      "question": "how are collection pages built",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/search/[collection]/page.tsx",
+          "symbolName": "CategoryPage",
+          "startLine": 26,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/search/collections.tsx",
+          "symbolName": "Collections",
+          "startLine": 16,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/search/collections.tsx",
+          "symbolName": "CollectionList",
+          "startLine": 7,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q009",
+      "category": "semantic",
+      "question": "how is the sitemap generated",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "sitemap",
+          "startLine": 12,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "Route",
+          "startLine": 5,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q010",
+      "category": "semantic",
+      "question": "how is cache invalidation triggered",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 50,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/api/revalidate/route.ts",
+          "symbolName": "POST",
+          "startLine": 4,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "revalidate",
+          "startLine": 506,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCart",
+          "startLine": 270,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q011",
+      "category": "semantic",
+      "question": "how do we talk to the shopify api",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 51,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "shopifyFetch",
+          "startLine": 71,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductsOperation",
+          "startLine": 263,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductOperation",
+          "startLine": 247,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q012",
+      "category": "semantic",
+      "question": "how does adding an item to the cart work",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "addItem",
+          "startLine": 15,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "addToCart",
+          "startLine": 228,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q013",
+      "category": "semantic",
+      "question": "how does the homepage render its content",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/page.tsx",
+          "symbolName": "HomePage",
+          "startLine": 13,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGrid",
+          "startLine": 50,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/carousel.tsx",
+          "symbolName": "Carousel",
+          "startLine": 5,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q014",
+      "category": "semantic",
+      "question": "how is product data cached",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollections",
+          "startLine": 350,
+          "vectorRank": 16,
+          "lexicalRank": 1
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProducts",
+          "startLine": 480,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProduct",
+          "startLine": 443,
+          "vectorRank": 2,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q015",
+      "category": "semantic",
+      "question": "where does the app render the navigation menu",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 1208,
+      "usedCache": false,
+      "topHits": [
+        {
+          "filePath": "components/layout/navbar/index.tsx",
+          "symbolName": "Navbar",
+          "startLine": 12,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/footer-menu.tsx",
+          "symbolName": "FooterMenu",
+          "startLine": 34,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "Menu",
+          "startLine": 50,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q016",
+      "category": "symbolic",
+      "question": "where is getProducts defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProducts",
+          "startLine": 480,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProduct",
+          "startLine": 443,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollectionProducts",
+          "startLine": 311,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q017",
+      "category": "symbolic",
+      "question": "where is getProduct defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProduct",
+          "startLine": 443,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProductRecommendations",
+          "startLine": 463,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProducts",
+          "startLine": 480,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q018",
+      "category": "symbolic",
+      "question": "where is getProductRecommendations defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 51,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProductRecommendations",
+          "startLine": 463,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductRecommendationsOperation",
+          "startLine": 254,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/product/[handle]/page.tsx",
+          "symbolName": "RelatedProducts",
+          "startLine": 113,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q019",
+      "category": "symbolic",
+      "question": "where is getCollectionProducts defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollectionProducts",
+          "startLine": 311,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyCollectionProductsOperation",
+          "startLine": 203,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/search/[collection]/page.tsx",
+          "symbolName": "CategoryPage",
+          "startLine": 26,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q020",
+      "category": "symbolic",
+      "question": "where is getCart defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCart",
+          "startLine": 270,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "Cart",
+          "startLine": 11,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q021",
+      "category": "symbolic",
+      "question": "where is updateCart defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "updateCart",
+          "startLine": 255,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q022",
+      "category": "symbolic",
+      "question": "where is cartReducer defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 52,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "UpdateType",
+          "startLine": 17,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q023",
+      "category": "symbolic",
+      "question": "where is the useCart hook defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CartModal",
+          "startLine": 24,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "CartContextType",
+          "startLine": 29,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q024",
+      "category": "symbolic",
+      "question": "where is addItem defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 52,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "addItem",
+          "startLine": 15,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "addToCart",
+          "startLine": 228,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "CartItem",
+          "startLine": 22,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q025",
+      "category": "symbolic",
+      "question": "where is removeItem defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "removeItem",
+          "startLine": 31,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/delete-item-button.tsx",
+          "symbolName": "DeleteItemButton",
+          "startLine": 8,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "removeFromCart",
+          "startLine": 242,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q026",
+      "category": "symbolic",
+      "question": "where is CartModal defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CartModal",
+          "startLine": 24,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CloseCart",
+          "startLine": 231,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "MerchandiseSearchParams",
+          "startLine": 20,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q027",
+      "category": "symbolic",
+      "question": "where is RootLayout defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/layout.tsx",
+          "symbolName": "RootLayout",
+          "startLine": 25,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/[page]/layout.tsx",
+          "symbolName": "Layout",
+          "startLine": 3,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/search/layout.tsx",
+          "symbolName": "SearchLayout",
+          "startLine": 8,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q028",
+      "category": "symbolic",
+      "question": "where is the revalidate route handler defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/api/revalidate/route.ts",
+          "symbolName": "POST",
+          "startLine": 4,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "revalidate",
+          "startLine": 506,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "sitemap",
+          "startLine": 12,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q029",
+      "category": "symbolic",
+      "question": "where is sitemap defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "sitemap",
+          "startLine": 12,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "Route",
+          "startLine": 5,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q030",
+      "category": "symbolic",
+      "question": "where is ProductGridItems defined",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/layout/product-grid-items.tsx",
+          "symbolName": "ProductGridItems",
+          "startLine": 6,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGrid",
+          "startLine": 50,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGridItem",
+          "startLine": 6,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q031",
+      "category": "architectural",
+      "question": "how does the add to cart flow work end to end",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 1,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 0.5,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/add-to-cart.tsx",
+          "symbolName": "AddToCart",
+          "startLine": 60,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "addItem",
+          "startLine": 15,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "addToCart",
+          "startLine": 228,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q032",
+      "category": "architectural",
+      "question": "how does the checkout flow work",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "redirectToCheckout",
+          "startLine": 98,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CheckoutButton",
+          "startLine": 244,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "createCartAndSetCookie",
+          "startLine": 103,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q033",
+      "category": "architectural",
+      "question": "how are products displayed on the homepage",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 1116,
+      "usedCache": false,
+      "topHits": [
+        {
+          "filePath": "components/grid/three-items.tsx",
+          "symbolName": "ThreeItemGrid",
+          "startLine": 50,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/product-grid-items.tsx",
+          "symbolName": "ProductGridItems",
+          "startLine": 6,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/carousel.tsx",
+          "symbolName": "Carousel",
+          "startLine": 5,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q034",
+      "category": "architectural",
+      "question": "how does the cart persist across page reloads",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 1,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 0.5,
+      "latencyMs": 51,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCart",
+          "startLine": 270,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q035",
+      "category": "architectural",
+      "question": "how is shopify integration structured across the app",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "shopifyFetch",
+          "startLine": 71,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductOperation",
+          "startLine": 247,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "revalidate",
+          "startLine": 506,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q036",
+      "category": "architectural",
+      "question": "how does search filtering work across pages",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/search/page.tsx",
+          "symbolName": "SearchPage",
+          "startLine": 11,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/search/layout.tsx",
+          "symbolName": "SearchLayout",
+          "startLine": 8,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/search/filter/item.tsx",
+          "symbolName": "SortFilterItem",
+          "startLine": 36,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q037",
+      "category": "architectural",
+      "question": "how does the site handle product categories",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/search/[collection]/page.tsx",
+          "symbolName": "CategoryPage",
+          "startLine": 26,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/layout/product-grid-items.tsx",
+          "symbolName": "ProductGridItems",
+          "startLine": 6,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProducts",
+          "startLine": 480,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q038",
+      "category": "architectural",
+      "question": "how does cache revalidation work after mutations",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 1,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 0.5,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "revalidate",
+          "startLine": 506,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/api/revalidate/route.ts",
+          "symbolName": "POST",
+          "startLine": 4,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProductRecommendations",
+          "startLine": 463,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q039",
+      "category": "architectural",
+      "question": "how does the site handle product recommendations",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProductRecommendations",
+          "startLine": 463,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/product/[handle]/page.tsx",
+          "symbolName": "RelatedProducts",
+          "startLine": 113,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductRecommendationsOperation",
+          "startLine": 254,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q040",
+      "category": "architectural",
+      "question": "how does the sitemap gather all products and collections",
+      "answerable": true,
+      "retrievedCount": 10,
+      "firstRelevantRank": 0,
+      "recallAt10": 1,
+      "recallAt5": 1,
+      "reciprocalRank": 1,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "sitemap",
+          "startLine": 12,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollections",
+          "startLine": 350,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollectionProducts",
+          "startLine": 311,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q041",
+      "category": "unanswerable",
+      "question": "where is the kubernetes ingress configured",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "Route",
+          "startLine": 5,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getMenu",
+          "startLine": 398,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q042",
+      "category": "unanswerable",
+      "question": "where is oauth configured",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/utils.ts",
+          "symbolName": "validateEnvironmentVariables",
+          "startLine": 22,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "Route",
+          "startLine": 5,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q043",
+      "category": "unanswerable",
+      "question": "how is the postgres connection pooled",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "Connection",
+          "startLine": 3,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyPagesOperation",
+          "startLine": 241,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getPages",
+          "startLine": 435,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q044",
+      "category": "unanswerable",
+      "question": "where is the redis cache configured",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getMenu",
+          "startLine": 398,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getProduct",
+          "startLine": 443,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollections",
+          "startLine": 350,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q045",
+      "category": "unanswerable",
+      "question": "where is the terraform configuration",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/utils.ts",
+          "symbolName": "validateEnvironmentVariables",
+          "startLine": 22,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "ExtractVariables",
+          "startLine": 67,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q046",
+      "category": "unanswerable",
+      "question": "where are the unit tests for the cart reducer",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "updateCartTotals",
+          "startLine": 99,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q047",
+      "category": "unanswerable",
+      "question": "where is the openapi spec for the shopify endpoints",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyCollectionsOperation",
+          "startLine": 216,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "shopifyFetch",
+          "startLine": 71,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyProductOperation",
+          "startLine": 247,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q048",
+      "category": "unanswerable",
+      "question": "how are database migrations managed",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 48,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "app/sitemap.ts",
+          "symbolName": "sitemap",
+          "startLine": 12,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "app/robots.ts",
+          "symbolName": "robots",
+          "startLine": 3,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/index.ts",
+          "symbolName": "getCollections",
+          "startLine": 350,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q049",
+      "category": "unanswerable",
+      "question": "what is the meaning of the checkout",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 47,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "components/cart/actions.ts",
+          "symbolName": "redirectToCheckout",
+          "startLine": 98,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/modal.tsx",
+          "symbolName": "CheckoutButton",
+          "startLine": 244,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "ShopifyCart",
+          "startLine": 98,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    },
+    {
+      "id": "q050",
+      "category": "unanswerable",
+      "question": "explain the philosophy of the cart",
+      "answerable": false,
+      "retrievedCount": 10,
+      "firstRelevantRank": -1,
+      "recallAt10": 0,
+      "recallAt5": 0,
+      "reciprocalRank": 0,
+      "latencyMs": 49,
+      "usedCache": true,
+      "topHits": [
+        {
+          "filePath": "lib/shopify/types.ts",
+          "symbolName": "Cart",
+          "startLine": 11,
+          "vectorRank": 1,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "useCart",
+          "startLine": 207,
+          "vectorRank": 2,
+          "lexicalRank": null
+        },
+        {
+          "filePath": "components/cart/cart-context.tsx",
+          "symbolName": "cartReducer",
+          "startLine": 133,
+          "vectorRank": 3,
+          "lexicalRank": null
+        }
+      ],
+      "returnedResults": true
+    }
+  ]
+}
