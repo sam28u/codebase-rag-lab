@@ -1,0 +1,109 @@
+name: Eval
+
+on:
+  pull_request:
+    paths:
+      - "packages/core/src/retrieval/**"
+      - "packages/core/src/**"
+      - "packages/eval/**"
+      - "packages/db/src/schema.ts"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/eval.yml"
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: crl
+          POSTGRES_PASSWORD: crl
+          POSTGRES_DB: crl
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U crl -d crl"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://crl:crl@localhost:5432/crl
+      REDIS_URL: redis://localhost:6379
+      VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+      TRACE_ENABLED: "true"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.11.1
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
+
+      - name: Seed embedding cache
+        run: pnpm --filter @repo/eval run cache:import
+
+      - name: Start worker
+        run: |
+          pnpm run worker:dev &
+          echo "WORKER_PID=$!" >> $GITHUB_ENV
+          sleep 5
+
+      - name: Start web
+        run: |
+          pnpm dev &
+          echo "WEB_PID=$!" >> $GITHUB_ENV
+          sleep 8
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000/api/health
+
+      - name: Index test repo
+        run: |
+          curl -X POST http://localhost:3000/api/repos \
+            -H "content-type: application/json" \
+            -d '{"url":"https://github.com/vercel/commerce"}'
+          echo "Waiting for indexing to complete (180s max)..."
+          for i in $(seq 1 60); do
+            count=$(docker exec crl-postgres psql -U crl -d crl -t -c "SELECT count(*) FROM chunk_embeddings;" 2>/dev/null || echo "0")
+            count=$(echo "$count" | tr -d ' ')
+            if [ "$count" -ge 100 ]; then
+              echo "✓ indexed ($count chunks)"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "❌ indexing timeout"
+          exit 1
+
+      - name: Run eval
+        run: pnpm --filter @repo/eval run run -- --repo vercel/commerce
+
+      - name: Compare against baseline
+        run: pnpm --filter @repo/eval run compare
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: packages/eval/results/
+          retention-days: 30
+
+      - name: Stop services
+        if: always()
+        run: |
+          kill $WORKER_PID $WEB_PID 2>/dev/null || true
