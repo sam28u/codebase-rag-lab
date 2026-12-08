@@ -72,7 +72,8 @@ jobs:
       - name: Start worker
         run: |
           nohup pnpm run worker:dev > /tmp/worker.log 2>&1 &
-          echo "WORKER_PID=$!" >> $GITHUB_ENV
+          WORKER_PID=$!
+          echo "WORKER_PID=$WORKER_PID" >> $GITHUB_ENV
           sleep 10
           if ! kill -0 $WORKER_PID 2>/dev/null; then
             echo "worker crashed on startup"
@@ -84,7 +85,8 @@ jobs:
       - name: Start web
         run: |
           nohup pnpm dev > /tmp/web.log 2>&1 &
-          echo "WEB_PID=$!" >> $GITHUB_ENV
+          WEB_PID=$!
+          echo "WEB_PID=$WEB_PID" >> $GITHUB_ENV
           echo "Waiting for web app..."
           for i in $(seq 1 45); do
             if curl -sf http://localhost:3000/api/health > /dev/null 2>&1; then
