@@ -1,4 +1,4 @@
-name: Eval
+﻿name: Eval
 
 on:
   pull_request:
@@ -60,33 +60,49 @@ jobs:
 
       - name: Start worker
         run: |
-          pnpm run worker:dev &
+          nohup pnpm run worker:dev > /tmp/worker.log 2>&1 &
           echo "WORKER_PID=$!" >> $GITHUB_ENV
-          sleep 5
+          sleep 8
+          if ! kill -0 $WORKER_PID 2>/dev/null; then
+            echo "worker crashed on startup"
+            cat /tmp/worker.log
+            exit 1
+          fi
+          echo "worker running (pid $WORKER_PID)"
 
       - name: Start web
         run: |
-          pnpm dev &
+          nohup pnpm dev > /tmp/web.log 2>&1 &
           echo "WEB_PID=$!" >> $GITHUB_ENV
-          sleep 8
-          curl --fail --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000/api/health
+          echo "Waiting for web app..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/health > /dev/null 2>&1; then
+              echo "web app ready after ~$((i * 2))s"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "web app failed to start within 60s"
+          cat /tmp/web.log
+          exit 1
 
       - name: Index test repo
         run: |
           curl -X POST http://localhost:3000/api/repos \
             -H "content-type: application/json" \
             -d '{"url":"https://github.com/vercel/commerce"}'
-          echo "Waiting for indexing to complete (180s max)..."
-          for i in $(seq 1 60); do
-            count=$(docker exec crl-postgres psql -U crl -d crl -t -c "SELECT count(*) FROM chunk_embeddings;" 2>/dev/null || echo "0")
-            count=$(echo "$count" | tr -d ' ')
+          echo "Waiting for indexing to complete (240s max)..."
+          for i in $(seq 1 80); do
+            count=$(psql "postgresql://crl:crl@localhost:5432/crl" -t -c "SELECT count(*) FROM chunk_embeddings;" 2>/dev/null | tr -dc '0-9')
+            count=${count:-0}
             if [ "$count" -ge 100 ]; then
-              echo "✓ indexed ($count chunks)"
+              echo "indexed ($count chunks)"
               exit 0
             fi
+            echo "  [$i/80] embedded chunks: $count"
             sleep 3
           done
-          echo "❌ indexing timeout"
+          echo "indexing timeout - last count: ${count:-0}"
           exit 1
 
       - name: Run eval
@@ -106,4 +122,4 @@ jobs:
       - name: Stop services
         if: always()
         run: |
-          kill $WORKER_PID $WEB_PID 2>/dev/null || true
+            kill $WORKER_PID $WEB_PID 2>/dev/null || true
