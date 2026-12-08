@@ -7,16 +7,17 @@
   "types": "./src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "validate": "tsx --env-file=../../.env scripts/validate.ts",
-    "run": "tsx --env-file=../../.env scripts/run.ts",
-    "compare": "tsx --env-file=../../.env scripts/compare.ts",
-    "cache:export": "tsx --env-file=../../.env scripts/cache-export.ts",
-    "cache:import": "tsx --env-file=../../.env scripts/cache-import.ts"
+    "validate": "tsx --env-file-if-exists=../../.env scripts/validate.ts",
+    "run": "tsx --env-file-if-exists=../../.env scripts/run.ts",
+    "compare": "tsx --env-file-if-exists=../../.env scripts/compare.ts",
+    "cache:export": "tsx --env-file-if-exists=../../.env scripts/cache-export.ts",
+    "cache:import": "tsx --env-file-if-exists=../../.env scripts/cache-import.ts"
   },
   "dependencies": {
     "@repo/core": "workspace:*",
     "@repo/db": "workspace:*",
     "drizzle-orm": "0.36.4",
+    "dotenv": "^16.4.5",
     "ioredis": "^6.1.1"
   },
   "devDependencies": {

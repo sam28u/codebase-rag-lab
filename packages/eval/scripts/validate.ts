@@ -1,3 +1,5 @@
+import "../src/bootstrap.js";
+import "../src/env.js";
 import { readFile, readdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
