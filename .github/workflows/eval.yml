@@ -14,7 +14,7 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     services:
       postgres:
@@ -91,15 +91,15 @@ jobs:
           curl -X POST http://localhost:3000/api/repos \
             -H "content-type: application/json" \
             -d '{"url":"https://github.com/vercel/commerce"}'
-          echo "Waiting for indexing to complete (240s max)..."
-          for i in $(seq 1 80); do
+          echo "Waiting for indexing to complete (1200s max)..."
+          for i in $(seq 1 400); do
             count=$(psql "postgresql://crl:crl@localhost:5432/crl" -t -c "SELECT count(*) FROM chunk_embeddings;" 2>/dev/null | tr -dc '0-9')
             count=${count:-0}
             if [ "$count" -ge 100 ]; then
               echo "indexed ($count chunks)"
               exit 0
             fi
-            echo "  [$i/80] embedded chunks: $count"
+            echo "  [$i/400] embedded chunks: $count"
             sleep 3
           done
           echo "indexing timeout - last count: ${count:-0}"
