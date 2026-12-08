@@ -52,6 +52,17 @@ jobs:
           node-version: 20.11.1
           cache: pnpm
 
+      - name: Write .env from secrets
+        run: |
+          cat > .env << 'EOF'
+          DATABASE_URL=postgresql://crl:crl@localhost:5432/crl
+          REDIS_URL=redis://localhost:6379
+          VOYAGE_API_KEY=${{ secrets.VOYAGE_API_KEY }}
+          TRACE_ENABLED=true
+          EOF
+          echo ".env written successfully (VOYAGE_API_KEY redacted)"
+          sed 's/\(VOYAGE_API_KEY=\).*/\1***REDACTED***/' .env
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
 
@@ -60,9 +71,9 @@ jobs:
 
       - name: Start worker
         run: |
-          nohup pnpm --filter worker exec tsx src/index.ts > /tmp/worker.log 2>&1 &
+          nohup pnpm run worker:dev > /tmp/worker.log 2>&1 &
           echo "WORKER_PID=$!" >> $GITHUB_ENV
-          sleep 8
+          sleep 10
           if ! kill -0 $WORKER_PID 2>/dev/null; then
             echo "worker crashed on startup"
             cat /tmp/worker.log
@@ -87,6 +98,7 @@ jobs:
           exit 1
 
       - name: Index test repo
+        timeout-minutes: 25
         run: |
           curl -X POST http://localhost:3000/api/repos \
             -H "content-type: application/json" \
@@ -122,4 +134,4 @@ jobs:
       - name: Stop services
         if: always()
         run: |
-            kill $WORKER_PID $WEB_PID 2>/dev/null || true
+          kill $WORKER_PID $WEB_PID 2>/dev/null || true
