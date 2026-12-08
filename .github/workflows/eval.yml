@@ -76,7 +76,7 @@ jobs:
           echo "WORKER_PID=$WORKER_PID" >> $GITHUB_ENV
           sleep 10
           if ! kill -0 $WORKER_PID 2>/dev/null; then
-            echo "worker crashed on startup"
+            echo "❌ worker crashed on startup. Log:"
             cat /tmp/worker.log
             exit 1
           fi
@@ -102,21 +102,33 @@ jobs:
       - name: Index test repo
         timeout-minutes: 25
         run: |
-          curl -X POST http://localhost:3000/api/repos \
+          echo "Submitting repo..."
+          curl -s -X POST http://localhost:3000/api/repos \
             -H "content-type: application/json" \
             -d '{"url":"https://github.com/vercel/commerce"}'
-          echo "Waiting for indexing to complete (1200s max)..."
-          for i in $(seq 1 400); do
+          
+          echo -e "\nWaiting for indexing to complete (600s max)..."
+          for i in $(seq 1 200); do
             count=$(psql "postgresql://crl:crl@localhost:5432/crl" -t -c "SELECT count(*) FROM chunk_embeddings;" 2>/dev/null | tr -dc '0-9')
             count=${count:-0}
             if [ "$count" -ge 100 ]; then
-              echo "indexed ($count chunks)"
+              echo -e "\n✅ indexed ($count chunks)"
               exit 0
             fi
-            echo "  [$i/400] embedded chunks: $count"
+            if [ $((i % 10)) -eq 0 ]; then
+              echo "  [$i/200] embedded chunks: $count"
+            fi
             sleep 3
           done
-          echo "indexing timeout - last count: ${count:-0}"
+          
+          echo -e "\n❌ indexing timeout - last count: ${count:-0}\n"
+          echo "=== WORKER LOG (last 50 lines) ==="
+          tail -n 50 /tmp/worker.log
+          echo "=== WEB LOG (last 50 lines) ==="
+          tail -n 50 /tmp/web.log
+          echo "=== REPO STATUS IN DB ==="
+          psql "postgresql://crl:crl@localhost:5432/crl" -c "SELECT id, status, error FROM jobs ORDER BY created_at DESC LIMIT 3;"
+          psql "postgresql://crl:crl@localhost:5432/crl" -c "SELECT id, status FROM repos ORDER BY created_at DESC LIMIT 3;"
           exit 1
 
       - name: Run eval
