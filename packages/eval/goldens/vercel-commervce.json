@@ -1,0 +1,558 @@
+{
+    "repo": "vercel/commerce",
+    "version": "v1",
+    "createdAt": "2026-12-08",
+    "questions": [
+        {
+            "id": "q001",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is the cart state managed",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "components/cart/cart-context.tsx"
+            }
+        },
+        {
+            "id": "q002",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how are products fetched from shopify",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "lib/shopify/index.ts"
+            }
+        },
+        {
+            "id": "q003",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how does the search page work",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "app/search/page.tsx"
+            }
+        },
+        {
+            "id": "q004",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is the global layout structured",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/layout.tsx",
+                "symbolName": "RootLayout"
+            }
+        },
+        {
+            "id": "q005",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is the cart modal displayed",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/modal.tsx",
+                "symbolName": "CartModal"
+            }
+        },
+        {
+            "id": "q006",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how are products displayed in a grid",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/layout/product-grid-items.tsx",
+                "symbolName": "ProductGridItems"
+            }
+        },
+        {
+            "id": "q007",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how does a product detail page work",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/product/[handle]/page.tsx",
+                "symbolName": "ProductPage"
+            }
+        },
+        {
+            "id": "q008",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how are collection pages built",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/search/[collection]/page.tsx",
+                "symbolName": "CategoryPage"
+            }
+        },
+        {
+            "id": "q009",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is the sitemap generated",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/sitemap.ts",
+                "symbolName": "sitemap"
+            }
+        },
+        {
+            "id": "q010",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is cache invalidation triggered",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/api/revalidate/route.ts",
+                "symbolName": "POST"
+            }
+        },
+        {
+            "id": "q011",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how do we talk to the shopify api",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "lib/shopify/index.ts"
+            }
+        },
+        {
+            "id": "q012",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how does adding an item to the cart work",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/actions.ts",
+                "symbolName": "addItem"
+            }
+        },
+        {
+            "id": "q013",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how does the homepage render its content",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/page.tsx",
+                "symbolName": "HomePage"
+            }
+        },
+        {
+            "id": "q014",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "how is product data cached",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "lib/shopify/index.ts"
+            }
+        },
+        {
+            "id": "q015",
+            "repo": "vercel/commerce",
+            "category": "semantic",
+            "question": "where does the app handle navigation menus",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "app/layout.tsx"
+            }
+        },
+        {
+            "id": "q016",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is getProducts defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getProducts"
+            }
+        },
+        {
+            "id": "q017",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is getProduct defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getProduct"
+            }
+        },
+        {
+            "id": "q018",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is getProductRecommendations defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getProductRecommendations"
+            }
+        },
+        {
+            "id": "q019",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is getCollectionProducts defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getCollectionProducts"
+            }
+        },
+        {
+            "id": "q020",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is getCart defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getCart"
+            }
+        },
+        {
+            "id": "q021",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is updateCart defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "updateCart"
+            }
+        },
+        {
+            "id": "q022",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is cartReducer defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/cart-context.tsx",
+                "symbolName": "cartReducer"
+            }
+        },
+        {
+            "id": "q023",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is the useCart hook defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/cart-context.tsx",
+                "symbolName": "useCart"
+            }
+        },
+        {
+            "id": "q024",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is addItem defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/actions.ts",
+                "symbolName": "addItem"
+            }
+        },
+        {
+            "id": "q025",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is removeItem defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/actions.ts",
+                "symbolName": "removeItem"
+            }
+        },
+        {
+            "id": "q026",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is CartModal defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/modal.tsx",
+                "symbolName": "CartModal"
+            }
+        },
+        {
+            "id": "q027",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is RootLayout defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/layout.tsx",
+                "symbolName": "RootLayout"
+            }
+        },
+        {
+            "id": "q028",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is the revalidate route handler defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/api/revalidate/route.ts",
+                "symbolName": "POST"
+            }
+        },
+        {
+            "id": "q029",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is sitemap defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/sitemap.ts",
+                "symbolName": "sitemap"
+            }
+        },
+        {
+            "id": "q030",
+            "repo": "vercel/commerce",
+            "category": "symbolic",
+            "question": "where is ProductGridItems defined",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/layout/product-grid-items.tsx",
+                "symbolName": "ProductGridItems"
+            }
+        },
+        {
+            "id": "q031",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the add to cart flow work end to end",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "components/cart/actions.ts",
+                "symbolName": "addItem"
+            },
+            "note": "addItem -> Shopify addToCart -> revalidateTag -> CartProvider re-renders"
+        },
+        {
+            "id": "q032",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the checkout flow work",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "components/cart/actions.ts"
+            }
+        },
+        {
+            "id": "q033",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how are products fetched and rendered on the homepage",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/page.tsx",
+                "symbolName": "HomePage"
+            }
+        },
+        {
+            "id": "q034",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the cart persist across page reloads",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "components/cart/cart-context.tsx"
+            }
+        },
+        {
+            "id": "q035",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how is shopify integration structured across the app",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "lib/shopify/index.ts"
+            }
+        },
+        {
+            "id": "q036",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does search filtering work across pages",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "file",
+                "filePath": "app/search/page.tsx"
+            }
+        },
+        {
+            "id": "q037",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the site handle product categories",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/search/[collection]/page.tsx",
+                "symbolName": "CategoryPage"
+            }
+        },
+        {
+            "id": "q038",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does cache revalidation work after mutations",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/api/revalidate/route.ts",
+                "symbolName": "POST"
+            }
+        },
+        {
+            "id": "q039",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the site handle product recommendations",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "lib/shopify/index.ts",
+                "symbolName": "getProductRecommendations"
+            }
+        },
+        {
+            "id": "q040",
+            "repo": "vercel/commerce",
+            "category": "architectural",
+            "question": "how does the sitemap gather all products and collections",
+            "answerable": true,
+            "groundTruth": {
+                "mode": "symbol",
+                "filePath": "app/sitemap.ts",
+                "symbolName": "sitemap"
+            }
+        },
+        {
+            "id": "q041",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where is the kubernetes ingress configured",
+            "answerable": false,
+            "note": "vercel/commerce has no k8s config"
+        },
+        {
+            "id": "q042",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where is oauth configured",
+            "answerable": false,
+            "note": "vercel/commerce delegates auth to shopify checkout"
+        },
+        {
+            "id": "q043",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "how is the postgres connection pooled",
+            "answerable": false,
+            "note": "no database layer in repo"
+        },
+        {
+            "id": "q044",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where is the redis cache configured",
+            "answerable": false,
+            "note": "no redis in repo"
+        },
+        {
+            "id": "q045",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where is the terraform configuration",
+            "answerable": false,
+            "note": "no IaC in repo"
+        },
+        {
+            "id": "q046",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where are the unit tests for the cart reducer",
+            "answerable": false,
+            "note": "no test files in indexed scope"
+        },
+        {
+            "id": "q047",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "where is the openapi spec for the shopify endpoints",
+            "answerable": false,
+            "note": "no openapi/swagger file"
+        },
+        {
+            "id": "q048",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "how are database migrations managed",
+            "answerable": false,
+            "note": "no DB in repo"
+        },
+        {
+            "id": "q049",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "what is the meaning of the checkout",
+            "answerable": false,
+            "note": "vague/nonsensical"
+        },
+        {
+            "id": "q050",
+            "repo": "vercel/commerce",
+            "category": "unanswerable",
+            "question": "explain the philosophy of the cart",
+            "answerable": false,
+            "note": "vague/nonsensical"
+        }
+    ]
+}

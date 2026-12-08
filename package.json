@@ -12,7 +12,9 @@
     "db:migrate": "pnpm --filter @repo/db migrate",
     "db:studio": "pnpm --filter @repo/db studio",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "eval:validate": "pnpm --filter @repo/eval validate",
+    "eval:run": "pnpm --filter @repo/eval run"
   },
   "devDependencies": {
     "@types/node": "^22.20.5"

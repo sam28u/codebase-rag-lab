@@ -1,0 +1,23 @@
+{
+  "name": "@repo/eval",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx --env-file=../../.env scripts/validate.ts",
+    "run": "tsx --env-file=../../.env scripts/run.ts"
+  },
+  "dependencies": {
+    "@repo/core": "workspace:*",
+    "@repo/db": "workspace:*",
+    "drizzle-orm": "0.36.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
