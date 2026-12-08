@@ -123,11 +123,9 @@ export const codeChunks = pgTable(
 );
 
 export const chunkEmbeddings = pgTable("chunk_embeddings", {
-  chunkId: uuid("chunk_id")
-    .primaryKey()
-    .references(() => codeChunks.id, { onDelete: "cascade" }),
-  modelName: text("model_name").notNull().default("voyage-code-3"),
-  embedding: vector("embedding", { dimensions: 1024 }).notNull(),
+  chunkId:    uuid("chunk_id").primaryKey().references(() => codeChunks.id, { onDelete: "cascade" }),
+  modelName:  text("model_name").notNull().default("voyage-code-3"),
+  embedding:  vector("embedding", { dimensions: 1024 }).notNull(),
 });
 
 export const jobs = pgTable("jobs", {
